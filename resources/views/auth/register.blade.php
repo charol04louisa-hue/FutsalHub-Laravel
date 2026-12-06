@@ -189,7 +189,7 @@
 
         <h1 class="register-title">Buat Akun Baru</h1>
         <p class="register-subtitle">
-            Daftar sebagai penyewa dan mulai pesan lapangan favoritmu.
+            Buat akun sebagai penyewa atau pemilik lapangan di FutsalHub.
         </p>
 
         @if ($errors->any())
@@ -205,6 +205,21 @@
 
         <form action="{{ route('register.store') }}" method="POST">
             @csrf
+
+            <div class="mb-3">
+                <label for="role" class="form-label">Daftar Sebagai</label>
+                <select name="role" id="role" class="form-control" required>
+                    <option value="penyewa" {{ old('role', 'penyewa') === 'penyewa' ? 'selected' : '' }}>
+                        Penyewa
+                    </option>
+                    <option value="pemilik" {{ old('role') === 'pemilik' ? 'selected' : '' }}>
+                        Pemilik Lapangan
+                    </option>
+                </select>
+                <small class="text-muted">
+                    Pilih jenis akun sesuai kebutuhanmu.
+                </small>
+            </div>
 
             <div class="mb-3">
                 <label for="nama_lengkap" class="form-label">Nama Lengkap</label>

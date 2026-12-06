@@ -181,6 +181,7 @@
 
                             <div class="d-grid gap-3">
 
+                                
                                 {{-- QRIS --}}
                                 <label class="border rounded-3 p-3 d-flex align-items-center gap-3">
                                     <input
@@ -198,6 +199,58 @@
                                         </div>
                                     </div>
                                 </label>
+
+                                {{-- GAMBAR QRIS --}}
+                                <div
+                                    id="qris-image-container"
+                                    class="border rounded-3 p-3 text-center"
+                                    style="display: none;"
+                                >
+                                    <p class="fw-semibold mb-2">
+                                        Scan QRIS untuk melakukan pembayaran
+                                    </p>
+
+                                    <img
+                                        src="{{ asset('assets/img/qris-dummy.webp') }}"
+                                        alt="QRIS Dummy"
+                                        class="img-fluid rounded"
+                                        style="width: 100%; max-width: 320px;"
+                                    >
+
+                                    <div class="small text-danger mt-2">
+                                        QRIS ini hanya untuk demo tampilan, bukan pembayaran sungguhan.
+                                    </div>
+                                </div>
+
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+                                        const metodePembayaran = document.querySelectorAll(
+                                            'input[name="jenis_pembayaran"]'
+                                        );
+
+                                        const qrisContainer = document.getElementById(
+                                            'qris-image-container'
+                                        );
+
+                                        function tampilkanQris() {
+                                            const qrisDipilih = document.querySelector(
+                                                'input[name="jenis_pembayaran"]:checked'
+                                            );
+
+                                            qrisContainer.style.display =
+                                                qrisDipilih && qrisDipilih.value === 'QRIS'
+                                                    ? 'block'
+                                                    : 'none';
+                                        }
+
+                                        metodePembayaran.forEach(function (radio) {
+                                            radio.addEventListener('change', tampilkanQris);
+                                        });
+
+                                        tampilkanQris();
+                                    });
+                                </script>
+
 
                                 {{-- TRANSFER BANK --}}
                                 <label class="border rounded-3 p-3 d-flex align-items-center gap-3">

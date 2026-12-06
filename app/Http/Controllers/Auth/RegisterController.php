@@ -22,6 +22,7 @@ class RegisterController extends Controller
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
             'username' => ['required', 'string', 'max:50', 'alpha_dash', 'unique:users,username'],
             'nomor_telepon' => ['nullable', 'string', 'max:30'],
+            'role' => ['required', 'in:penyewa,pemilik'],
             'password' => [
                 'required',
                 'confirmed',
@@ -38,6 +39,8 @@ class RegisterController extends Controller
             'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
             'username.unique' => 'Username sudah digunakan.',
             'nomor_telepon.max' => 'Nomor telepon maksimal 30 karakter.',
+            'role.required' => 'Silakan pilih jenis akun.',
+            'role.in' => 'Jenis akun tidak valid.',
             'password.required' => 'Password wajib diisi.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
             'password.min' => 'Password minimal 8 karakter.',
@@ -49,7 +52,7 @@ class RegisterController extends Controller
             'username' => $validated['username'],
             'nomor_telepon' => $validated['nomor_telepon'] ?? null,
             'password_hash' => $validated['password'],
-            'role' => Role::Penyewa,
+            'role' => Role::from($validated['role']),
         ]);
 
         return redirect()
