@@ -16,7 +16,7 @@
     </div>
 
     {{-- Header Halaman --}}
-    <div class="fh-page-head mb-4">
+    <div class="fh-page-head fh-page-head--green mb-4">
         <div>
             <div class="text-uppercase small fw-bold mb-2 text-secondary">
                 FUTSALHUB / DETAIL LAPANGAN

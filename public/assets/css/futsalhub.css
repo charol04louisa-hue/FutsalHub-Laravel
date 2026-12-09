@@ -342,6 +342,20 @@ body.fh-body {
 .fh-page-head h1 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.8rem); font-weight: 900; margin: 12px 0 10px; color: var(--fh-forest); }
 .fh-page-head p { color: var(--fh-muted); margin: 0; max-width: 620px; }
 
+/* Header detail lapangan - tema hijau */
+.fh-page-head--green {
+    background: linear-gradient(120deg, #123d2d, #198754);
+    border-bottom: none;
+    border-radius: 18px;
+    padding: 56px 32px 44px;
+}
+
+.fh-page-head--green h1,
+.fh-page-head--green p,
+.fh-page-head--green .text-secondary {
+    color: #fff !important;
+}
+
 
 /* ---------- Field cards (daftar lapangan) ---------- */
 .fh-field-card {

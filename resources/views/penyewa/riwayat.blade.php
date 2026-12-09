@@ -4,7 +4,7 @@
 @section('content')
     <div class="container py-5">
 
-                <x-dashboard-header
+        <x-dashboard-header
             class="fh-dashboard-hero--penyewa"
             eyebrow="FUTSALHUB / TRANSAKSI"
             title="Riwayat Transaksi"
@@ -146,31 +146,24 @@
                                                 Lihat Pembayaran
                                             </a>
                                         @endif
-
-                                        <div class="mt-2">
-                                            <a href="{{ route('penyewa.riwayat.detail', $item->id) }}"
-                                                class="btn btn-outline-dark btn-sm">
-                                                Detail / E-Ticket
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
-<div class="mt-2 d-flex flex-wrap gap-2 justify-content-md-end">
 
-    <a href="{{ route('penyewa.riwayat.detail', $item->id) }}"
-        class="btn btn-outline-dark btn-sm">
-        Detail / E-Ticket
-    </a>
+                                <div class="mt-3 d-flex flex-wrap gap-2 justify-content-md-end">
+                                    <a href="{{ route('penyewa.riwayat.detail', $item->id) }}"
+                                        class="btn btn-outline-dark btn-sm">
+                                        Detail / E-Ticket
+                                    </a>
 
-    @if ($item->lapangan)
-        <a href="{{ route('penyewa.lapangan.jadwal', $item->lapangan->id) }}"
-            class="btn btn-success btn-sm">
-            <i class="bi bi-arrow-repeat me-1"></i>
-            Booking Ulang
-        </a>
-    @endif
+                                    @if ($item->lapangan)
+                                        <a href="{{ route('penyewa.lapangan.jadwal', $item->lapangan->id) }}"
+                                            class="btn btn-success btn-sm">
+                                            <i class="bi bi-arrow-repeat me-1"></i>
+                                            Booking Ulang
+                                        </a>
+                                    @endif
+                                </div>
 
-</div>
                                 @if ($item->alasan_penolakan)
                                     <div class="alert alert-danger mt-3 mb-0">
                                         <strong>Alasan penolakan:</strong>

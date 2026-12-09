@@ -504,6 +504,11 @@
         visibility: hidden !important;
     }
 
+    .ticket-print-area,
+    .no-print {
+    display: none !important;
+    }
+
     .print-ticket,
     .print-ticket * {
         visibility: visible !important;
