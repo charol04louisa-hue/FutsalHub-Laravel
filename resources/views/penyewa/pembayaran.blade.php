@@ -181,7 +181,6 @@
 
                             <div class="d-grid gap-3">
 
-                                
                                 {{-- QRIS --}}
                                 <label class="border rounded-3 p-3 d-flex align-items-center gap-3">
                                     <input
@@ -200,7 +199,7 @@
                                     </div>
                                 </label>
 
-                                {{-- GAMBAR QRIS --}}
+                                {{-- INFORMASI QRIS --}}
                                 <div
                                     id="qris-image-container"
                                     class="border rounded-3 p-3 text-center"
@@ -211,46 +210,12 @@
                                     </p>
 
                                     <img
-                                        src="{{ asset('assets/img/qris-dummy.webp') }}"
-                                        alt="QRIS Dummy"
+                                        src="{{ asset('assets/img/qris.jpeg') }}"
+                                        alt="QRIS Pembayaran FutsalHub"
                                         class="img-fluid rounded"
                                         style="width: 100%; max-width: 320px;"
                                     >
-
-                                    <div class="small text-danger mt-2">
-                                        QRIS ini hanya untuk demo tampilan, bukan pembayaran sungguhan.
-                                    </div>
                                 </div>
-
-                                <script>
-                                    document.addEventListener('DOMContentLoaded', function () {
-                                        const metodePembayaran = document.querySelectorAll(
-                                            'input[name="jenis_pembayaran"]'
-                                        );
-
-                                        const qrisContainer = document.getElementById(
-                                            'qris-image-container'
-                                        );
-
-                                        function tampilkanQris() {
-                                            const qrisDipilih = document.querySelector(
-                                                'input[name="jenis_pembayaran"]:checked'
-                                            );
-
-                                            qrisContainer.style.display =
-                                                qrisDipilih && qrisDipilih.value === 'QRIS'
-                                                    ? 'block'
-                                                    : 'none';
-                                        }
-
-                                        metodePembayaran.forEach(function (radio) {
-                                            radio.addEventListener('change', tampilkanQris);
-                                        });
-
-                                        tampilkanQris();
-                                    });
-                                </script>
-
 
                                 {{-- TRANSFER BANK --}}
                                 <label class="border rounded-3 p-3 d-flex align-items-center gap-3">
@@ -269,6 +234,38 @@
                                         </div>
                                     </div>
                                 </label>
+
+                                {{-- INFORMASI REKENING BCA --}}
+                                <div
+                                    id="transfer-bank-container"
+                                    class="border rounded-3 p-3"
+                                    style="display: none;"
+                                >
+                                    <div class="fw-bold mb-3">
+                                        Informasi Rekening Tujuan
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <div class="small text-secondary">
+                                            Nama Bank
+                                        </div>
+                                        <strong>BCA</strong>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <div class="small text-secondary">
+                                            Nomor Rekening
+                                        </div>
+                                        <strong>0441634004</strong>
+                                    </div>
+
+                                    <div>
+                                        <div class="small text-secondary">
+                                            Atas Nama
+                                        </div>
+                                        <strong>Charolin Louisa Aipassa</strong>
+                                    </div>
+                                </div>
 
                                 {{-- TUNAI --}}
                                 <label class="border rounded-3 p-3 d-flex align-items-center gap-3">
@@ -413,6 +410,47 @@
     </div>
 
 </div>
+
+{{-- SCRIPT METODE PEMBAYARAN --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const metodePembayaran = document.querySelectorAll(
+        'input[name="jenis_pembayaran"]'
+    );
+
+    const qrisContainer = document.getElementById(
+        'qris-image-container'
+    );
+
+    const transferContainer = document.getElementById(
+        'transfer-bank-container'
+    );
+
+    function tampilkanInformasiPembayaran() {
+        const metodeDipilih = document.querySelector(
+            'input[name="jenis_pembayaran"]:checked'
+        );
+
+        const metode = metodeDipilih ? metodeDipilih.value : '';
+
+        if (qrisContainer) {
+            qrisContainer.style.display =
+                metode === 'QRIS' ? 'block' : 'none';
+        }
+
+        if (transferContainer) {
+            transferContainer.style.display =
+                metode === 'Transfer Bank' ? 'block' : 'none';
+        }
+    }
+
+    metodePembayaran.forEach(function (radio) {
+        radio.addEventListener('change', tampilkanInformasiPembayaran);
+    });
+
+    tampilkanInformasiPembayaran();
+});
+</script>
 
 {{-- SCRIPT COUNTDOWN --}}
 <script>
